@@ -1,0 +1,23 @@
+# Secrets & local overrides
+*.secret.yaml
+*-secrets.yaml
+secrets/
+.env
+*.local.yaml
+values.override.yaml
+
+# Kubeconfig / credentials
+kubeconfig*
+*.pem
+*.key
+*.crt
+!infra/**/*.crt.example
+
+# CTFd local state (if you ever run it locally for testing)
+ctfd-data/
+*.db
+
+# OS / editor cruft
+.DS_Store
+.vscode/
+*.swp
