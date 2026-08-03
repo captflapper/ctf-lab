@@ -6,7 +6,7 @@ metadata:
 spec:
   project: ctf-lab
   source:
-    repoURL: https://github.com/captflapper/ctf-lab.git
+    repoURL: git@github.com:captflapper/ctf-lab.git
     targetRevision: main
     path: infra/namespaces
     directory:

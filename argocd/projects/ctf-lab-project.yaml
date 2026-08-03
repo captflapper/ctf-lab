@@ -7,7 +7,7 @@ spec:
   description: CTF lab platform (CTFd) and challenge workloads
 
   sourceRepos:
-    - https://github.com/captflapper/ctf-lab.git
+    - git@github.com:captflapper/ctf-lab.git
 
   destinations:
     - namespace: ctfd
