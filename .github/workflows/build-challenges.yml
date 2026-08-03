@@ -1,0 +1,41 @@
+name: Build and Push Challenge Images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "challenges/**/app/**"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        challenge:
+          - name: web-sqli-easy
+            image: ctf-web-sqli-easy
+          - name: crypto-basic
+            image: ctf-crypto-basic
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: challenges/${{ matrix.challenge.name }}/app
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/${{ matrix.challenge.image }}:latest
+            ghcr.io/${{ github.repository_owner }}/${{ matrix.challenge.image }}:${{ github.sha }}
