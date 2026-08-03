@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-sqli-easy
+  namespace: challenges
+  labels:
+    app: web-sqli-easy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-sqli-easy
+  template:
+    metadata:
+      labels:
+        app: web-sqli-easy
+    spec:
+      containers:
+        - name: web-sqli-easy
+          image: ghcr.io/captflapper/ctf-web-sqli-easy:latest
+          ports:
+            - containerPort: 5000
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: web-sqli-easy-flag
+                  key: FLAG
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 5000
+            initialDelaySeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 5000
+            initialDelaySeconds: 5

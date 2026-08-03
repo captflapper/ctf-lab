@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web-sqli-easy
+  namespace: challenges
+spec:
+  rules:
+    - host: web-sqli-easy.ctf.lab.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-sqli-easy
+                port:
+                  number: 80

@@ -1,0 +1,17 @@
+# CTF metadata only — NOT a Kubernetes manifest, excluded from the
+# ctf-challenges Argo Application's sync (see argocd/apps/challenges.yaml).
+# CTFd's own challenge/flag database isn't GitOps-synced by this repo, so
+# this info (and the flag from create-secret.sh) needs to be entered into
+# CTFd's admin UI by hand when standing the challenge up.
+name: "Widget Co. Admin Panel"
+category: web
+points: 100
+description: |
+  Widget Co.'s internal admin panel is up... but something about their
+  login form doesn't feel right. Can you get in without a valid password?
+
+  Connect: http://web-sqli-easy.ctf.lab.local/
+flag_secret:
+  namespace: challenges
+  name: web-sqli-easy-flag
+  key: FLAG

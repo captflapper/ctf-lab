@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ctf-challenges
+  namespace: argocd
+spec:
+  project: ctf-lab
+  source:
+    repoURL: https://github.com/captflapper/ctf-lab.git
+    targetRevision: main
+    path: challenges
+    directory:
+      recurse: true
+      # challenge.yaml is CTF metadata, not a k8s manifest; app/ holds the
+      # source + Dockerfile for the challenge image. Adding a new
+      # challenge is just a new subdirectory here — no Application changes.
+      exclude: "{**/challenge.yaml,**/app/**}"
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: challenges
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
