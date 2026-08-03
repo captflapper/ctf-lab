@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: crypto-basic
+  namespace: challenges
+spec:
+  rules:
+    - host: crypto-basic.ctf.lab.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: crypto-basic
+                port:
+                  number: 80

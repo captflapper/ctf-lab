@@ -1,0 +1,18 @@
+# CTF metadata only — NOT a Kubernetes manifest, excluded from the
+# ctf-challenges Argo Application's sync (see argocd/apps/challenges.yaml).
+# CTFd's own challenge/flag database isn't GitOps-synced by this repo, so
+# this info (and the flag from create-secret.sh) needs to be entered into
+# CTFd's admin UI by hand when standing the challenge up.
+name: "Intercepted Transmission"
+category: crypto
+points: 75
+description: |
+  We intercepted an encrypted message. Our analysts think it's a short
+  repeating-key XOR cipher, and that messages like this always start
+  with a predictable header. Recover the flag.
+
+  Connect: http://crypto-basic.ctf.lab.local/
+flag_secret:
+  namespace: challenges
+  name: crypto-basic-flag
+  key: FLAG

@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crypto-basic
+  namespace: challenges
+  labels:
+    app: crypto-basic
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: crypto-basic
+  template:
+    metadata:
+      labels:
+        app: crypto-basic
+    spec:
+      containers:
+        - name: crypto-basic
+          image: ghcr.io/captflapper/ctf-crypto-basic:latest
+          ports:
+            - containerPort: 5000
+          env:
+            - name: FLAG
+              valueFrom:
+                secretKeyRef:
+                  name: crypto-basic-flag
+                  key: FLAG
+            - name: XOR_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: crypto-basic-flag
+                  key: XOR_KEY
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 5000
+            initialDelaySeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 5000
+            initialDelaySeconds: 5
