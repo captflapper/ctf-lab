@@ -62,6 +62,7 @@ def login():
 
 @app.route("/healthz")
 def healthz():
+    # trigger CI image build
     return "ok"
 
 
