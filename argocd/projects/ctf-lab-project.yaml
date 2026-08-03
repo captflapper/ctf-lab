@@ -8,6 +8,7 @@ spec:
 
   sourceRepos:
     - git@github.com:captflapper/ctf-lab.git
+    - oci://ghcr.io/bman46/ctfd
 
   destinations:
     - namespace: ctfd
