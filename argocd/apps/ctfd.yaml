@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ctfd
+  namespace: argocd
+spec:
+  project: ctf-lab
+  sources:
+    - repoURL: oci://ghcr.io/bman46/ctfd
+      chart: ctfd
+      targetRevision: v0.9.7
+      helm:
+        releaseName: ctfd
+        valueFiles:
+          - $values/ctfd/values.yaml
+    - repoURL: https://github.com/captflapper/ctf-lab.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ctfd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false

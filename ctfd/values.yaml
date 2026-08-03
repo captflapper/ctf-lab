@@ -1,0 +1,64 @@
+# Overrides for oci://ghcr.io/bman46/ctfd/ctfd (v0.9.7).
+# Nothing sensitive lives here — SECRET_KEY, DB and Redis passwords all
+# come from the ctfd-secrets Secret (see create-secret.sh), never from git.
+
+mariadb:
+  enabled: true
+  auth:
+    existingSecret: ctfd-secrets
+    secretKeys:
+      rootPasswordKey: mariadb-root-password
+      userPasswordKey: mariadb-password
+    database: ctfd
+    username: ctfd
+  persistence:
+    enabled: true
+    storageClass: ""
+    accessModes:
+      - ReadWriteOnce
+    size: 15Gi
+
+redis:
+  enabled: true
+  auth:
+    enabled: true
+    existingSecret: ctfd-secrets
+    existingSecretPasswordKey: redis-password
+  architecture: standalone
+
+env:
+  open:
+    WORKERS: 5
+    REVERSE_PROXY: true
+  existingSecret: ctfd-secrets
+  existingSecretMappings:
+    SECRET_KEY: SECRET_KEY
+    DATABASE_URL: DATABASE_URL
+    REDIS_URL: REDIS_URL
+
+persistence:
+  uploads:
+    enabled: true
+    accessMode: ReadWriteOnce
+    size: 10Gi
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+ingress:
+  enabled: true
+  annotations: {}
+  hosts:
+    - host: ctf.lab.local
+      path: "/"
+  tls: []
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
