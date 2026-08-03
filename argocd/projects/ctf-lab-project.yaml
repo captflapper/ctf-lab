@@ -1,0 +1,52 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: ctf-lab
+  namespace: argocd
+spec:
+  description: CTF lab platform (CTFd) and challenge workloads
+
+  sourceRepos:
+    - https://github.com/captflapper/ctf-lab.git
+
+  destinations:
+    - namespace: ctfd
+      server: https://kubernetes.default.svc
+    - namespace: challenges
+      server: https://kubernetes.default.svc
+    - namespace: monitoring
+      server: https://kubernetes.default.svc
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+
+  # Namespace objects are cluster-scoped; the infra/namespaces Application
+  # creates them, so they must be explicitly whitelisted here.
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+
+  namespaceResourceBlacklist:
+    - group: ""
+      kind: ResourceQuota
+    - group: ""
+      kind: LimitRange
+
+  roles:
+    # Read-only view of every Application in this project. Bind to a real
+    # SSO group (requires Dex/OIDC, not configured in this lab) via
+    # `groups:` to hand out access without kubeconfig/cluster-admin.
+    - name: viewer
+      description: Read-only access to ctf-lab applications
+      policies:
+        - p, proj:ctf-lab:viewer, applications, get, ctf-lab/*, allow
+      groups: []
+
+    # Sync/operate permissions, scoped to this project only — cannot touch
+    # applications or destinations outside it.
+    - name: operator
+      description: Sync and manage ctf-lab applications, no admin/delete
+      policies:
+        - p, proj:ctf-lab:operator, applications, get, ctf-lab/*, allow
+        - p, proj:ctf-lab:operator, applications, sync, ctf-lab/*, allow
+        - p, proj:ctf-lab:operator, applications, action/*, ctf-lab/*, allow
+      groups: []
