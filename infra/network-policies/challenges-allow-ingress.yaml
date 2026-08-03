@@ -1,0 +1,23 @@
+# Ingress is allowed from two sources:
+#  - ctfd namespace: for any future CTFd-side service/health checks against challenges
+#  - kube-system: Traefik (the ingress controller) lives there, and is what
+#    actually proxies external player traffic in to each challenge Service.
+# Everything else (other challenge pods, monitoring, outside the cluster
+# except via Traefik) stays blocked by default-deny-all.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ingress-from-ctfd-and-traefik
+  namespace: challenges
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ctfd
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
