@@ -6,8 +6,7 @@ metadata:
 spec:
   project: ctf-lab
   sources:
-    - repoURL: oci://ghcr.io/bman46/ctfd
-      chart: ctfd
+    - repoURL: oci://ghcr.io/bman46/ctfd/ctfd
       targetRevision: v0.9.7
       helm:
         releaseName: ctfd
